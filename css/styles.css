@@ -1882,3 +1882,51 @@ del {
 .directory-hero .directory-eyebrow { color: #78d9bf; margin-bottom: 18px; }
 .directory-hero .challenge-workshop-meta { color: #fff !important; }
 @media(max-width:640px) { .directory-hero { min-height: 440px; } }
+
+/* Track 1 Results — aligned with VLM4RWD's emerald green design system */
+.challenge-participation { display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 24px!important;color:#e1f4ed;font-size:1.02rem; }
+.challenge-participation strong { font-weight:600; }
+.track-results-section { padding:70px 0 78px;background:var(--light-background);scroll-margin-top:84px; }
+.track-results-intro { text-align:center;margin:0 auto 28px; }
+.track-results-intro h2 { color:var(--heading-color);font-size:clamp(2rem,3.7vw,2.65rem);margin:8px 0 12px; }
+.track-results-intro>p { color:var(--light-text);font-size:1rem; }
+.results-layout { display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:22px;align-items:stretch; }
+.results-leaderboard,.results-award { background:var(--surface-color);border:1px solid var(--border-color);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden; }
+.results-card-head { display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 25px 14px; }
+.results-eyebrow { color:var(--secondary-color);font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase; }
+.results-card-head h3 { color:var(--heading-color);font-size:1.36rem;margin:4px 0 0; }
+.results-metric-pill { background:#eaf8f2;color:#276952;padding:7px 12px;border-radius:var(--radius-pill);font-size:.78rem;font-weight:700; }
+.results-tabs { display:flex;gap:5px;border-bottom:1px solid var(--border-color);padding:0 24px 10px;flex-wrap:wrap; }
+.results-tab { border:1px solid transparent;background:transparent;border-radius:9px;color:var(--light-text);padding:9px 16px;cursor:pointer;font-size:.88rem;font-weight:600;transition:background .18s,color .18s; }
+.results-tab:hover { background:var(--primary-softer);color:var(--secondary-color); }
+.results-tab.active { background:#d5f3e8;color:#17664f;border-color:#b7e5d5; }
+.results-tab:focus-visible { outline:2px solid var(--primary-color);outline-offset:2px; }
+.results-table-scroll { overflow-x:auto; }
+.results-table { width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.45;font-variant-numeric:tabular-nums; }
+.results-table th { background:#e2f5ed;color:#245d4c;font-weight:600;text-align:center;padding:13px 11px;white-space:nowrap; }
+.results-table th:nth-child(2),.results-table td:nth-child(2) { text-align:left; }
+.results-table-overall th:nth-child(3),.results-table-overall td:nth-child(3) { text-align:left; }
+.results-table td { border-bottom:1px solid var(--border-color);padding:15px 11px;text-align:center;white-space:nowrap; }
+.results-table tbody tr:nth-child(even) { background:var(--light-background); }
+.results-table tbody tr:hover { background:var(--primary-softer); }
+.results-table tbody tr:last-child td { border-bottom:0; }
+.results-position { color:var(--muted-text);font-weight:600; }
+.result-team { font-weight:700;color:var(--heading-color); }
+.result-system { font-size:.8rem;color:var(--light-text); }
+.result-grove { font-weight:800;color:var(--secondary-color); }
+.results-award { padding:28px 24px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:100%;border-color:#d9eae2; }
+.results-award-icon { display:grid;place-items:center;width:50px;height:50px;margin-bottom:19px;border-radius:13px;background:var(--primary-soft);color:var(--primary-color);font-size:1.4rem; }
+.results-award h3 { color:var(--heading-color);font-size:1.3rem;line-height:1.3;margin:8px 0 17px; }
+.results-award-team { font-size:.97rem;font-weight:700;color:var(--secondary-color);margin-bottom:12px; }
+.results-award>p:not(.results-award-team) { color:var(--light-text);font-size:.85rem;line-height:1.65; }
+@media(max-width:970px){.results-layout{grid-template-columns:1fr}.track-results-section{padding:55px 0}.results-award{max-width:none}}
+@media(max-width:640px){.challenge-participation{gap:8px;font-size:.87rem}.results-card-head{padding:19px 15px 12px}.results-tabs{padding:0 12px 10px}.results-tab{padding:9px 12px;font-size:.84rem}.results-table th,.results-table td{padding:11px 9px}.results-table{font-size:.78rem}}
+
+/* Soft green awards/results finish */
+.result-medal { font-size:1.45rem;line-height:1;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08)); }
+.result-rank-label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.results-table tbody tr:nth-child(1) .result-team {font-weight:800;}
+.results-table tbody tr:nth-child(-n+3) .result-position {white-space:nowrap;}
+.results-award-icon {background:#eaf8f2;color:#3a9a78;}
+.results-award-team {color:#317c63;font-size:1.15rem;}
+.results-tab:hover {background:#eff9f5;color:#267157;}
