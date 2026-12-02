@@ -1930,3 +1930,19 @@ del {
 .results-award-icon {background:#eaf8f2;color:#3a9a78;}
 .results-award-team {color:#317c63;font-size:1.15rem;}
 .results-tab:hover {background:#eff9f5;color:#267157;}
+
+
+/* ---------- Track 2: Grounding Failure Challenge Results ---------- */
+.challenges-page .failure-results-section { background: var(--background-color); }
+.failure-results-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.failure-result-card { display:flex; flex-direction:column; gap:13px; padding:28px; background:var(--surface-color); border:1px solid var(--border-color); border-top:4px solid #aeb8c3; border-radius:var(--radius-md); box-shadow:var(--shadow-sm); }
+.failure-result-first { border-top-color:#d5ad50; }
+.failure-result-rank { display:flex; align-items:center; gap:10px; }
+.failure-result-rank > span:first-child { font-size:2rem; line-height:1; }
+.failure-result-card h3 { color:var(--heading-color); font-size:1.23rem; line-height:1.45; letter-spacing:-.015em; }
+.failure-result-author { color:var(--secondary-color); font-size:1rem; font-weight:700; margin-top:auto; }
+.failure-result-tags { display:flex; flex-wrap:wrap; gap:7px; padding-top:14px; border-top:1px solid var(--border-color); }
+.failure-result-tags span { padding:4px 10px; border-radius:var(--radius-pill); background:var(--primary-softer); color:var(--secondary-color); font-size:.76rem; font-weight:600; }
+.failure-result-description { color:var(--light-text); font-size:.93rem; line-height:1.65; }
+.challenges-page .failure-results-section .failure-results-thanks { max-width:900px; margin:26px auto 0; text-align:center; color:var(--light-text); font-size:.92rem; }
+@media(max-width:700px) { .failure-results-grid { grid-template-columns:1fr; } .failure-result-card { padding:22px; } }
