@@ -4,7 +4,14 @@
 <link rel="icon" type="image/png" href="imgs/vlm4rwd_concept.png">
 <link rel="stylesheet" href="css/styles.css?v=20261022-headerfix">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"></head><body class="subpage"><header class="fixed-header">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+.paper-stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 24px}.paper-stats span{border:1px solid #b9d6c7;border-radius:10px;padding:12px 18px;color:#20583e;background:#f2f9f5}.paper-stats strong{font-size:1.35em;margin-right:5px}.paper-group{margin:12px 0}.paper-group h3{color:#20583e;font-size:1.3rem;margin-bottom:8px}.paper-entry{padding:15px 18px;border:1px solid #dbe4de;border-radius:8px;margin:10px 0;background:#fff;color:#26382e}.paper-entry.oral{border-left:4px solid #38815b;background:#f5faf7}.paper-entry h4{font-size:1.05rem;line-height:1.45;margin:0 0 6px}.paper-entry h4 a{color:#20583e;text-decoration:underline;text-underline-offset:3px}.paper-entry p{font-size:.92rem;line-height:1.5;margin:0;color:#526159}.paper-entry a:focus-visible{outline:2px solid #38815b}.paper-group[hidden],#vlm-paper-empty[hidden]{display:none}
+
+#vlm-paper-list .paper-group { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+#vlm-paper-list .paper-group + .paper-group { margin-top: 18px !important; }
+#vlm-paper-list .paper-group h3 { margin: 0 0 8px !important; }
+#vlm-paper-list .paper-group .paper-entry:last-child { margin-bottom: 0; }
+</style></head><body class="subpage"><header class="fixed-header">
 <div class="container">
 <div class="logo">
 <div class="logo-container">
@@ -27,12 +34,12 @@
 </header>
 <main><section class="challenge-hero directory-hero"><div class="container"><span class="challenge-eyebrow directory-eyebrow">VLM4RWD · NeurIPS 2026</span><h1>Accepted Papers</h1><p class="challenge-workshop-meta">Discover the research selected for the workshop on grounded and faithful vision-language models for real-world deployment.</p></div></section>
 <section class="directory-section"><div class="container">
-<div class="directory-intro"><div><h2>Workshop Papers</h2><p>Explore accepted papers and search by title, author, or research keyword.</p></div></div>
-<div class="directory-toolbar"><label class="search-field"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search accepted papers</span><input id="paper-search" type="search" placeholder="Search title, authors, or keywords…" autocomplete="off"></label><span class="result-count" id="paper-count" aria-live="polite"></span></div>
-<div class="papers-directory" id="papers-directory" aria-live="polite"></div>
-<div class="directory-empty" id="paper-empty"><i class="far fa-file-alt" aria-hidden="true"></i><h3>Papers will be added soon</h3><p>The accepted paper list will appear here. Once published, you can search it by title, author, or keyword.</p></div>
-<p class="directory-no-results" id="paper-no-results" hidden>No papers match your search. Try a different keyword.</p>
-<!-- HOW TO ADD PAPERS: Edit js/papers-data.js. Each object can include title, authors, keywords, url, and presentation ('Oral' or 'Poster'). -->
+<div class="directory-intro"><div><h2>Workshop Papers</h2><p>We are pleased to present 111 accepted papers, including 4 oral presentations and 107 poster presentations.</p></div></div>
+<div class="paper-stats" aria-label="Accepted paper statistics"><span><strong>111</strong> Accepted papers</span><span><strong>4</strong> Oral presentations</span><span><strong>107</strong> Poster presentations</span></div>
+<div class="directory-toolbar"><label class="search-field"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only">Search accepted papers</span><input id="vlm-paper-search" type="search" placeholder="Search title or authors…" autocomplete="off"></label><span class="result-count" id="vlm-paper-count" aria-live="polite"></span></div>
+<div id="vlm-paper-list" aria-live="polite"></div>
+<p id="vlm-paper-empty" hidden>No papers match your search. Try a different keyword.</p>
+<noscript>Please enable JavaScript to view the accepted papers.</noscript>
 </div></section></main><footer>
 <div class="container">
 <div class="footer-content">
@@ -64,5 +71,37 @@
 </div>
 </div>
 </footer>
-<script src="js/papers-data.js"></script>
+<script src="js/papers-data.js?v=20261203"></script>
+<script>
+(() => {
+  const papers = window.VLM4RWD_PAPERS || [];
+  const search = document.getElementById('vlm-paper-search');
+  const list = document.getElementById('vlm-paper-list');
+  const count = document.getElementById('vlm-paper-count');
+  const empty = document.getElementById('vlm-paper-empty');
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const matches = papers.filter(p => [p.title, ...p.authors, p.presentation].join(' ').toLowerCase().includes(query));
+    list.replaceChildren();
+    for (const type of ['Oral', 'Poster']) {
+      const group = matches.filter(p => p.presentation === type);
+      if (!group.length) continue;
+      const section = document.createElement('div'); section.className = 'paper-group';
+      const heading = document.createElement('h3'); heading.textContent = `${type} Presentations (${group.length})`; section.append(heading);
+      for (const p of group) {
+        const article = document.createElement('article'); article.className = 'paper-entry' + (type === 'Oral' ? ' oral' : '');
+        const title = document.createElement('h4');
+        if (p.url) { const link = document.createElement('a'); link.href = p.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = p.title; title.append(link); }
+        else title.textContent = p.title;
+        const authors = document.createElement('p'); authors.textContent = p.authors.join(' · ');
+        article.append(title, authors); section.append(article);
+      }
+      list.append(section);
+    }
+    count.textContent = `${matches.length} of ${papers.length} papers`;
+    empty.hidden = matches.length > 0;
+  }
+  search.addEventListener('input', render); render();
+})();
+</script>
 <script src="js/script.js"></script></body></html>
