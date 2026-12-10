@@ -1037,7 +1037,7 @@ window.VLM4RWD_PAPERS = [
   {
     "title": "The Boundary Falls Inside the Token: A Granularity Bound on Stopping Rules for Occluded Text",
     "authors": [
-      "HAO YU",
+      "Ethan YU",
       "Jeongmin Lee",
       "Yunsik Son"
     ],
